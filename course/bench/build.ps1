@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Build llama.cpp with CUDA support (Ninja + MSVC + nvcc).
 
@@ -16,7 +16,8 @@
 #>
 param(
     [switch]$Clean,
-    [int]$Jobs = 12
+    [int]$Jobs = 12,
+    [string[]]$Target = @("llama-bench")
 )
 
 $ErrorActionPreference = "Stop"
@@ -60,7 +61,7 @@ if ($LASTEXITCODE -ne 0) { throw "CMake configure failed" }
 
 # --- 4. build ---------------------------------------------------------------
 Write-Host "`n=== Build llama-bench ==="
-& $cmake --build $build --target llama-bench -j $Jobs
+& $cmake --build $build --target $Target -j $Jobs
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 
 Write-Host "`nOK: $build\bin\llama-bench.exe" -ForegroundColor Green

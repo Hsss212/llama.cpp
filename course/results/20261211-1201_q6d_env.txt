@@ -1,0 +1,5 @@
+=== 2026-12-11 12:01:12 ===
+model : D:\proj\models\Qwen3-0.6B-Q6_K.gguf
+params: ngl=99 p=512 n=128 r=5
+name, driver_version, memory.total [MiB], memory.used [MiB], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 4060 Laptop GPU, 616.56, 8188 MiB, 1112 MiB, 51, 4.91 W
